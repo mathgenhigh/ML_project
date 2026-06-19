@@ -1,0 +1,95 @@
+=========================== PROJECT DESCRIPTION =============================
+
+======= Overview =======
+
+This project is a lightweight machine learning framework written in C,
+designed with a focus on performance and minimal external dependencies.
+Instead of relying on standard dynamic allocation patterns or external 
+math libraries, the framework implements:
+
+  *  A custom arena-based memory allocator to avoid repetitive
+     malloc/free calls and reduce fragmentation.
+
+  *  A custom pseudo-random number generator tailored for
+     deterministic ML workflows.
+
+  *  A compact, modular architecture that mirrors the 
+     essential stages of modern machine learning 
+     pipelines
+
+The library is intended as an educational yet practial foundation for 
+understanding how ML systems can be built from scratch in a low-level
+language.
+
+======= Architecture =======
+
+The project is structured around three core stages:
+
+  1. Math Layer (Vectors / Matrices):
+
+     This layer provides the fundamental numerical operations
+     required for machine learning:
+
+         *  Vectors and matrix structures.
+         
+         *  Basic linear algebra operations.
+
+         *  Element-wise operations 
+
+         *  Support for batched computations
+
+    All operations are optimized to work efficiently with the 
+    arena allocator.
+
+  2. Gradient Computation:
+
+     This stage implements:
+    
+        *  Forward evaluation of model functions. 
+
+        *  Backward propagation of gradients. 
+         
+        *  Parameter update rules.
+
+     The gradient engine is intentionally minimalistic, focusing
+     on clarity and correctness rather than abstraction-heavy
+     design.
+
+  3. Glue Layer:
+
+     This layer connects the math and gradient components into 
+     a coherent training pipeline:
+
+     *  Model definition.
+
+     *  Data flow between layers.
+
+     *  Training loop orchestration.
+
+     *  Integration of cost function and optimization logic. 
+
+======= Cost Function =======
+
+All components converge into the final cost function:
+
+                        C(x,y,θ)
+
+Where:
+ 
+  *  x - input data.
+
+  *  y - expected output.
+
+  *  θ - model parameters.
+
+The cost function outputs a value in the range 0.00 to 1.00, rounded to 
+four decimal places. This value represents how poorly the model performed 
+during training. The training objective is to minimize the cost by adjusting
+θ, improving model accuracy over time.
+
+======= Final Output =======
+
+The final output layer of the model is designed to operate on the MNIST 
+dataset, using data sourced from the TensorFlow ML library.
+The framework processes MNIST images, performs forward propagation, computes 
+gradients, and iteratively reduces the cost function until convergence.
